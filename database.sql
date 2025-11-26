@@ -150,3 +150,62 @@ CREATE TABLE admin_logs (
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+
+INSERT INTO admins (admin_id, username, email, password_hash, role, created_at, last_login)
+VALUES (1,'admin','admin@hotel.com',
+        '$2y$10$hFd8t8njShdEnOzt0qMVwuIgtdyID0IUmLQyj0Cket2tG766IflFK',
+        'superadmin','2025-11-25 21:50:09','2025-11-26 10:43:13')
+ON DUPLICATE KEY UPDATE
+    username = VALUES(username),
+    email = VALUES(email),
+    password_hash = VALUES(password_hash),
+    role = VALUES(role),
+    last_login = VALUES(last_login);
+
+INSERT INTO users (user_id, full_name, email, password_hash, phone, created_at, is_active, created_by_admin)
+VALUES (1,'Trisha Gamido','trisha@gmail.com',
+        '$2y$10$3xgfHuta5uH/s4SZd3LOXenuCet.BdqZYK.mGkUcY6eqRRmXbyv7y',
+        '09088184444','2025-11-25 21:52:14',0,NULL)
+ON DUPLICATE KEY UPDATE
+    full_name = VALUES(full_name),
+    phone = VALUES(phone),
+    is_active = VALUES(is_active);
+
+INSERT INTO room_types (type_id, type_name, description, base_price, created_by_admin)
+VALUES 
+(1,'Standard Room','Comfortable room with basic amenities',99.99,1),
+(2,'Deluxe Room','Spacious room with premium amenities',149.99,1),
+(3,'Suite','Luxury suite with separate living area',299.99,1),
+(4,'Presidential Suite','Ultimate luxury with panoramic views',599.99,1),
+(5,'Family Room','Spacious room perfect for families with connecting beds',199.99,1),
+(6,'Executive Suite','Business-class suite with work area and premium services',399.99,1)
+ON DUPLICATE KEY UPDATE
+    description = VALUES(description),
+    base_price = VALUES(base_price),
+    created_by_admin = VALUES(created_by_admin);
+
+INSERT INTO rooms (room_id, room_number, type_id, status, max_guests, amenities, created_by_admin)
+VALUES
+(1,'101',1,'available',2,'WiFi, TV, Air Conditioning',1),
+(2,'102',1,'available',2,'WiFi, TV, Air Conditioning',1),
+(3,'201',2,'available',3,'WiFi, TV, Air Conditioning, Mini Bar',1),
+(4,'202',2,'available',3,'WiFi, TV, Air Conditioning, Mini Bar',1),
+(5,'301',3,'available',4,'WiFi, TV, Air Conditioning, Mini Bar, Balcony',1),
+(6,'401',4,'available',6,'WiFi, TV, Air Conditioning, Mini Bar, Balcony, Jacuzzi',1),
+(7,'501',5,'available',5,'WiFi, TV, Air Conditioning, Mini Bar, Connecting Beds',1),
+(8,'601',6,'available',4,'WiFi, TV, Air Conditioning, Mini Bar, Work Desk, Business Center Access',1)
+ON DUPLICATE KEY UPDATE
+    type_id = VALUES(type_id),
+    status = VALUES(status),
+    max_guests = VALUES(max_guests),
+    amenities = VALUES(amenities);
+
+INSERT INTO reservations (reservation_id, user_id, room_id, check_in_date, check_out_date,
+                          total_price, status, created_by_admin, created_at)
+VALUES
+(1,1,1,'2025-11-25','2025-11-26',99.99,'cancelled',NULL,'2025-11-25 23:04:56')
+ON DUPLICATE KEY UPDATE
+    status = VALUES(status),
+    total_price = VALUES(total_price),
+    check_in_date = VALUES(check_in_date),
+    check_out_date = VALUES(check_out_date);
